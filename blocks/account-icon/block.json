@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bookalia/account-icon",
+	"title": "Account icon",
+	"category": "bookalia",
+	"icon": "admin-users",
+	"description": "",
+	"keywords": [
+		"account",
+		"icon",
+		"login"
+	],
+	"textdomain": "bookalia",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "bookalia-blocks",
+	"editorStyle": "bookalia-blocks"
+}

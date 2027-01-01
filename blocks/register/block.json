@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bookalia/register",
+	"title": "Register",
+	"category": "bookalia",
+	"icon": "admin-users",
+	"description": "",
+	"keywords": [
+		"register",
+		"sign up",
+		"account"
+	],
+	"textdomain": "bookalia",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "bookalia-blocks",
+	"editorStyle": "bookalia-blocks"
+}

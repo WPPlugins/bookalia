@@ -1,0 +1,8 @@
+/* The small approve or reject page opened from a Bookalia email link. */
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#F4F4F8;color:#15142B;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.c{background:#fff;border-radius:16px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 8px 30px rgba(21,20,43,.08);text-align:center}
+h1{font-size:22px;margin:0 0 10px}
+p{margin:0 0 20px;color:#5F6079;line-height:1.5}
+.bk-dc-btn{min-height:44px;padding:0 22px;border:0;border-radius:10px;font-size:16px;font-weight:700;color:#fff;cursor:pointer}
+.ok{background:#16A34A}
+.no{background:#DC2626}

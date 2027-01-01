@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bookalia/services-grid",
+	"title": "Services grid",
+	"category": "bookalia",
+	"icon": "grid-view",
+	"description": "",
+	"keywords": [
+		"services",
+		"prices",
+		"list"
+	],
+	"textdomain": "bookalia",
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "string",
+			"default": ""
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"mode": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "bookalia-blocks",
+	"editorStyle": "bookalia-blocks"
+}

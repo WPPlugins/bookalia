@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bookalia/booking-form",
+	"title": "Booking form",
+	"category": "bookalia",
+	"icon": "calendar-alt",
+	"description": "",
+	"keywords": [
+		"booking",
+		"form",
+		"appointment"
+	],
+	"textdomain": "bookalia",
+	"attributes": {
+		"service": {
+			"type": "string",
+			"default": ""
+		},
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"hide_summary": {
+			"type": "string",
+			"default": ""
+		},
+		"only_categories": {
+			"type": "string",
+			"default": ""
+		},
+		"only_services": {
+			"type": "string",
+			"default": ""
+		},
+		"hide_steps": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "bookalia-blocks",
+	"editorStyle": "bookalia-blocks"
+}

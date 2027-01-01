@@ -1,0 +1,183 @@
+/*
+ * Bookalia Elementor kit: layouts, paging and the optional heading. The parts the owner
+ * switches off are hidden by rules added from Bookalia\Elementor\Kit::hide_selectors().
+ * Logical properties keep it right for right-to-left languages.
+ */
+.bk-el { --bk-gap: 16px; }
+.bk-el-head { margin-block-end: 20px; }
+.bk-el-head h2 { margin: 0 0 6px; }
+.bk-el-head p { margin: 0; opacity: .8; }
+
+/* Columns per device and space between. --bk-cols is set by the Columns control. Only lists with
+ * a Layout setting use it; other widgets (opening hours and more) keep their own grid. */
+.bk-el.bk-layout-grid .bkw-grid {
+	grid-template-columns: repeat(var(--bk-cols, auto-fill), minmax(min(100%, var(--bk-min, 240px)), 1fr)) !important;
+	gap: var(--bk-gap) !important;
+}
+
+/* List: one per row, picture at the start. */
+.bk-el.bk-layout-list .bkw-grid { grid-template-columns: minmax(0, 1fr) !important; gap: var(--bk-gap) !important; }
+.bk-el.bk-layout-list .bkw-card { display: flex; flex-direction: row; align-items: stretch; }
+.bk-el.bk-layout-list .bkw-card > .bkw-media { flex: 0 0 34%; max-inline-size: 300px; }
+.bk-el.bk-layout-list .bkw-card > .bkw-body { flex: 1 1 auto; min-inline-size: 0; }
+@media (max-width: 600px) {
+	.bk-el.bk-layout-list .bkw-card { flex-direction: column; }
+	.bk-el.bk-layout-list .bkw-card > .bkw-media { max-inline-size: none; }
+}
+
+/* Carousel: swipe sideways inside the widget, never the page. */
+.bk-el.bk-layout-carousel .bkw-grid {
+	display: flex !important;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	padding-block-end: 8px;
+	scrollbar-width: thin;
+}
+.bk-el.bk-layout-carousel .bkw-grid > * {
+	flex: 0 0 calc((100% - (var(--bk-cols, 3) - 1) * var(--bk-gap)) / var(--bk-cols, 3));
+	min-inline-size: min(78%, 240px);
+	scroll-snap-align: start;
+}
+
+/* Search box: filters the cards on the page as people type. */
+.bk-el-search { margin-block-end: 18px; }
+.bk-el-search label { display: block; max-inline-size: 420px; }
+.bk-el-search input {
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: 44px;
+	margin: 0;
+	padding-block: 10px;
+	padding-inline: 40px 14px;
+	border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	border-radius: var(--bkf-r, 10px);
+	background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px 50%;
+	color: inherit;
+	font: inherit;
+	font-size: max(16px, 1em);
+}
+[dir="rtl"] .bk-el-search input, .rtl .bk-el-search input { background-position: calc(100% - 14px) 50%; }
+.bk-el-search input:focus { outline: 2px solid var(--bkf-ac, #f26b1d); outline-offset: 1px; }
+.bk-el-sr { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bk-el .bk-miss { display: none !important; }
+.bk-el-none { margin: 16px 0 0; text-align: center; opacity: .8; }
+.bk-el-none:empty { display: none; }
+
+/* Paging. */
+.bk-el .bk-off { display: none !important; }
+.bk-el-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block-start: 20px; }
+.bk-el-pages button {
+	min-inline-size: 40px;
+	min-block-size: 40px;
+	padding: 0 14px;
+	border: 1px solid currentColor;
+	border-radius: var(--bkf-r, 10px);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+.bk-el-pages button[aria-current="page"] { background: var(--bkf-ac, #f26b1d); border-color: var(--bkf-ac, #f26b1d); color: var(--bkf-on, #fff); }
+
+/* Book now buttons: icon and full width per device. */
+.bk-el .bkf-bk .bk-ic { display: inline-flex; inline-size: 1em; block-size: 1em; }
+.bk-el .bkf-bk .bk-ic svg, .bk-el .bkf-bk .bk-ic i { inline-size: 1em; block-size: 1em; font-size: 1em; fill: currentColor; }
+.bk-el .bkf-bk { display: inline-flex; align-items: center; justify-content: center; gap: .5em; }
+
+/*
+ * Sliders: a native scroll-snap row, moved by kit.js. --bk-spv is slides per view per device,
+ * --bk-peek shows part of the next slide. The row scrolls inside the widget, never the page.
+ * The selectors use the list's own classes, so a list the website script draws again keeps them.
+ */
+.bk-el.bk-slider { --bk-spv: 3; --bk-peek: 0px; position: relative; max-inline-size: 100%; overflow: hidden; }
+.bk-el.bk-slider .bkw-grid.bkw-grid {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: var(--bk-gap) !important;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	padding-inline-end: var(--bk-peek);
+	scroll-padding-inline: 0 var(--bk-peek);
+	-webkit-overflow-scrolling: touch;
+	grid-template-columns: none !important;
+}
+.bk-el.bk-slider .bkw-grid.bkw-grid::-webkit-scrollbar { display: none; }
+.bk-el.bk-slider .bkw-grid.bkw-grid:focus-visible { outline: 2px solid var(--bkf-ac, #f26b1d); outline-offset: 4px; }
+.bk-el.bk-slider .bkw-grid.bkw-grid > .bkw-card {
+	flex: 0 0 calc((100% - (var(--bk-spv) - 1) * var(--bk-gap)) / var(--bk-spv));
+	box-sizing: border-box;
+	max-inline-size: none;
+	min-inline-size: 0;
+	scroll-snap-align: start;
+	margin: 0 !important;
+}
+.bk-el.bk-sl-center .bkw-grid.bkw-grid > .bkw-card { scroll-snap-align: center; }
+.bk-el.bk-sl-center .bkw-grid.bkw-grid { padding-inline: var(--bk-peek); scroll-padding-inline: var(--bk-peek); }
+.bk-el.bk-slider .bkw-grid.bkw-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.bk-el.bk-slider .bkw-grid.bkw-grid.is-moving { scroll-snap-type: none; }
+
+/* Arrows and dots. */
+.bk-sl-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-block-start: 16px; }
+.bk-sl-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 40px;
+	block-size: 40px;
+	padding: 0;
+	border: 1px solid rgba(0, 0, 0, .12);
+	border-radius: 999px;
+	background: var(--bkf-bg, #fff);
+	color: inherit;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+	cursor: pointer;
+	transition: opacity .2s, background-color .2s, color .2s;
+}
+.bk-sl-btn svg { inline-size: 45%; block-size: 45%; }
+.bk-sl-btn[disabled] { opacity: .35; cursor: default; }
+.bk-el.bk-sl-at-sides .bk-sl-btn { position: absolute; inset-block-start: var(--bk-sl-mid, 50%); transform: translateY(-50%); z-index: 2; }
+.bk-el.bk-sl-at-sides .bk-sl-prev { inset-inline-start: 6px; }
+.bk-el.bk-sl-at-sides .bk-sl-next { inset-inline-end: 6px; }
+.bk-el.bk-sl-at-above .bk-sl-nav.is-arrows { justify-content: flex-end; margin-block: 0 12px; }
+.bk-sl-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-block-start: 14px; }
+/* A 40px tap area around a small visible dot. */
+.bk-sl-dots button {
+	inline-size: 10px;
+	block-size: 10px;
+	padding: 0;
+	margin: 15px 4px;
+	border: 0;
+	border-radius: 999px;
+	background: currentColor;
+	opacity: .25;
+	cursor: pointer;
+	position: relative;
+}
+.bk-sl-dots button::after { content: ""; position: absolute; inset: -15px -4px; }
+.bk-sl-dots button[aria-current="true"] { opacity: 1; background: var(--bkf-ac, #f26b1d); }
+@media (prefers-reduced-motion: reduce) {
+	.bk-el.bk-slider .bkw-grid.bkw-grid { scroll-behavior: auto; }
+}
+
+/*
+ * Card layout. The Image position control sets these properties on the card; with nothing set the
+ * fallbacks match the shared card design, so the site's look stays. Side images fill the card height.
+ */
+.bk-el.bk-el .bkw-card > .bkw-media {
+	flex: var(--bk-media-flex, 0 0 auto);
+	align-self: stretch;
+	min-inline-size: 0;
+}
+.bk-el.bk-el .bkw-card > .bkw-media img {
+	block-size: var(--bk-img-h, auto) !important;
+}
+.bk-el.bk-el .bkw-card > .bkw-body { flex: 1 1 0; min-inline-size: 0; }
+
+/* Side images fill the whole media box, even when the image sits inside a link. */
+.bk-el.bk-el .bkw-card > .bkw-media { display: flex; flex-direction: column; }
+.bk-el.bk-el .bkw-card > .bkw-media > a { display: flex; flex: 1 1 auto; flex-direction: column; min-block-size: 0; }
+.bk-el.bk-el .bkw-card > .bkw-media img { flex: 1 1 auto; object-fit: cover; }

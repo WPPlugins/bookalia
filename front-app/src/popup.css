@@ -1,0 +1,97 @@
+/*
+ * The booking popup, the floating book button and Book button styles. On every page, so
+ * kept small. Colours, corners and the body font follow the theme; headings use
+ * Plus Jakarta Sans unless the site font is chosen.
+ */
+.bkf-pop,
+.bkf-float {
+	--bkf-ac: var(--wp--preset--color--primary, var(--e-global-color-primary, #5b4bf5));
+	--bkf-hf: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Tahoma, "Noto Sans", sans-serif;
+	--bkf-line: color-mix(in srgb, currentColor 14%, transparent);
+	box-sizing: border-box;
+}
+.bkf-pop.hsite,
+.bkf-float.hsite { --bkf-hf: inherit; }
+.bkf-pop *,
+.bkf-float * { box-sizing: border-box; }
+
+html.bkf-pop-lock,
+html.bkf-pop-lock body { overflow: hidden !important; }
+html.bkf-pop-lock body { padding-right: var(--bkf-pop-gap, 0); }
+
+.bkf-pop { position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: inherit; color: inherit; line-height: 1.45; }
+.bkf-pop-scrim { position: absolute; inset: 0; background: rgba(15, 14, 30, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: bkf-pop-fade .2s ease-out; }
+.bkf-pop-box { position: relative; display: flex; flex-direction: column; width: min(1100px, 100%); max-height: 100%; background: var(--bkf-pop-bg, #fff); border-radius: 24px; box-shadow: 0 30px 80px rgba(15, 14, 30, .35); overflow: hidden; animation: bkf-pop-in .28s cubic-bezier(.2, .9, .3, 1); }
+.bkf-pop-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 12px 24px; border-bottom: 1px solid var(--bkf-line); position: relative; }
+.bkf-pop .bkf-pop-t { margin: 0; padding: 0; font-family: var(--bkf-hf); font-size: 19px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; color: inherit; text-transform: none; }
+.bkf-pop .bkf-pop-t::before,
+.bkf-pop .bkf-pop-t::after { content: none; display: none; }
+.bkf-pop .bkf-pop-x { flex: none; width: 44px; height: 44px; margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 7%, transparent); color: inherit; cursor: pointer; box-shadow: none; min-width: 0; line-height: 1; }
+.bkf-pop .bkf-pop-x:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.bkf-pop .bkf-pop-x:focus-visible { outline: 2px solid var(--bkf-ac); outline-offset: 2px; }
+.bkf-pop-grab { display: none; }
+.bkf-pop-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 20px 24px 24px; }
+/* Sticky parts inside the popup stick to its own scroll box: the page's header space does not apply. */
+.bkf-pop-body { --bkf-sticky-top: 0px; }
+.bkf-pop-body > .bkf { max-width: none; }
+.bkf-pop-body .bkf-loading { padding: 40px 0; text-align: center; opacity: .7; }
+.bkf-pop-body .bkf-err { margin-bottom: 12px; }
+
+.bkf-pop .bkf-pop-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* Phones: full screen, sliding up. */
+@media (max-width: 600px) {
+	.bkf-pop { padding: 0; align-items: stretch; }
+	.bkf-pop-box { width: 100%; height: 100%; height: 100dvh; max-height: none; border-radius: 0; animation-name: bkf-pop-up; }
+	.bkf-pop-head { padding: calc(10px + env(safe-area-inset-top)) 12px 10px 16px; }
+	.bkf-pop-body { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
+}
+
+@keyframes bkf-pop-fade { from { opacity: 0; } }
+@keyframes bkf-pop-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes bkf-pop-up { from { transform: translateY(100%); } }
+
+/* Book button options: style, size, align and full width. */
+.bkf.bkf-bw { max-width: none; }
+.bkf.bkf-bw.at-left { text-align: left; }
+.bkf.bkf-bw.at-center { text-align: center; }
+.bkf.bkf-bw.at-right { text-align: right; }
+.bkf .bkf-btn.bkf-bk { min-height: 44px; }
+.bkf .bkf-btn.is-small { min-height: 40px; padding: 0 14px; font-size: .9em; }
+.bkf .bkf-btn.is-large { min-height: 54px; padding: 0 26px; font-size: 1.1em; }
+.bkf .bkf-btn.is-outline { background: transparent; border: 2px solid var(--bkf-ac); color: var(--bkf-ac); }
+.bkf .bkf-btn.is-text { background: transparent; border-color: transparent; color: var(--bkf-ac); padding-left: 4px; padding-right: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.bkf .bkf-btn.is-full { display: flex; width: 100%; }
+
+/* The floating book button. */
+.bkf-float { position: fixed; z-index: 99990; bottom: 20px; inset-inline-end: 20px; font-family: inherit; line-height: 1.2; }
+.bkf-float.at-left { right: auto; left: 20px; }
+.bkf-float.at-top { top: 0; bottom: auto; left: 0; right: 0; display: flex; justify-content: center; padding: 8px 16px; background: var(--bkf-pop-bg, #fff); box-shadow: 0 1px 0 var(--bkf-line), 0 6px 20px rgba(15, 14, 30, .08); }
+body.admin-bar .bkf-float.at-top { top: 32px; }
+body:has(.bkf-float.at-top) { padding-top: 60px; }
+.bkf-float .bkf-float-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: var(--bkf-ac); color: var(--bkf-on, #fff); font-family: var(--bkf-hf); font-weight: 700; font-size: 16px; letter-spacing: -.01em; text-decoration: none; box-shadow: 0 10px 30px color-mix(in srgb, var(--bkf-ac) 40%, transparent), 0 2px 6px rgba(15, 14, 30, .15); transition: transform .2s ease, box-shadow .2s ease; }
+.bkf-float.at-top .bkf-float-btn { min-height: 44px; box-shadow: none; }
+.bkf-float .bkf-float-btn:hover,
+.bkf-float .bkf-float-btn:focus { color: var(--bkf-on, #fff); text-decoration: none; transform: translateY(-1px); }
+.bkf-float .bkf-float-btn:focus-visible { outline: 2px solid var(--bkf-ac); outline-offset: 3px; }
+.bkf-float svg { flex: none; }
+html.bkf-pop-lock .bkf-float { display: none; }
+
+@media (max-width: 782px) {
+	body.admin-bar .bkf-float.at-top { top: 46px; }
+}
+
+/* Phones: a full width bar at the bottom. */
+@media (max-width: 600px) {
+	.bkf-float.phone-bar { top: auto; bottom: 0; left: 0; right: 0; display: block; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bkf-pop-bg, #fff); box-shadow: 0 -1px 0 var(--bkf-line), 0 -6px 20px rgba(15, 14, 30, .08); }
+	.bkf-float.phone-bar .bkf-float-btn { display: flex; width: 100%; min-height: 48px; box-shadow: none; }
+	body:has(.bkf-float.phone-bar) { padding-bottom: 72px; }
+	body:has(.bkf-float.at-top.phone-bar) { padding-top: 0; }
+	body.admin-bar .bkf-float.at-top.phone-bar { top: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bkf-pop-scrim,
+	.bkf-pop-box { animation: none; }
+	.bkf-float .bkf-float-btn { transition: none; }
+}

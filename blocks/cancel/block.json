@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bookalia/cancel",
+	"title": "Cancel",
+	"category": "bookalia",
+	"icon": "dismiss",
+	"description": "",
+	"keywords": [
+		"cancel",
+		"booking"
+	],
+	"textdomain": "bookalia",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "bookalia-blocks",
+	"editorStyle": "bookalia-blocks"
+}

@@ -1,0 +1,23 @@
+{
+	"name": "bookalia",
+	"version": "0.9.13",
+	"description": "Source of the Bookalia admin, booking form and blocks scripts. npm install, then npm run build.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"scripts": {
+		"build": "wp-scripts build admin=./admin-app/src/index.js front=./front-app/src/index.js popup=./front-app/src/popup.js blocks=./blocks-app/src/index.js --output-path=assets/build",
+		"start": "wp-scripts start admin=./admin-app/src/index.js front=./front-app/src/index.js popup=./front-app/src/popup.js blocks=./blocks-app/src/index.js --output-path=assets/build"
+	},
+	"dependencies": {
+		"@dnd-kit/core": "^6.3.1",
+		"@dnd-kit/sortable": "^10.0.0",
+		"@dnd-kit/utilities": "^3.2.2",
+		"jsqr": "1.4.0"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "36.1.0"
+	}
+}

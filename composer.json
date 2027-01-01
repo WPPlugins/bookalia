@@ -1,0 +1,41 @@
+{
+	"name": "wpbookalia/bookalia",
+	"description": "All in one WordPress booking plugin.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://getbookalia.com",
+	"require": {
+		"php": ">=8.1",
+		"bacon/bacon-qr-code": "3.1.1",
+		"dompdf/dompdf": "3.1.6",
+		"woocommerce/action-scheduler": "4.2.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"Bookalia\\": "src/"
+		}
+	},
+	"config": {
+		"platform": {
+			"php": "8.1"
+		},
+		"optimize-autoloader": true,
+		"sort-packages": true,
+		"platform-check": false
+	},
+	"extra": {
+		"strauss": {
+			"target_directory": "vendor-prefixed",
+			"namespace_prefix": "Bookalia\\Vendor\\",
+			"classmap_prefix": "Bookalia_Vendor_",
+			"constant_prefix": "BOOKALIA_VENDOR_",
+			"packages": [
+				"bacon/bacon-qr-code",
+				"dompdf/dompdf"
+			],
+			"delete_vendor_packages": true,
+			"include_modified_date": false,
+			"include_author": false
+		}
+	}
+}

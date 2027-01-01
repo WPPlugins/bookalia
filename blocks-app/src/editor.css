@@ -1,0 +1,25 @@
+/* Bookalia blocks in the editor. The parts themselves use the website styles (front.css). */
+.bookalia-block-preview {
+	pointer-events: none;
+	min-height: 40px;
+}
+.bookalia-block-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	align-items: center;
+	padding: 24px 16px;
+	border: 1px dashed #b9b6d3;
+	border-radius: 12px;
+	text-align: center;
+	line-height: 1.5;
+}
+.bookalia-block-card span {
+	opacity: 0.75;
+}
+.bookalia-block-card small {
+	opacity: 0.6;
+}
+.bookalia-block-field + .bookalia-block-field {
+	margin-top: 16px;
+}

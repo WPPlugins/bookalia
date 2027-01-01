@@ -1,0 +1,187 @@
+Bookalia changelog
+==================
+
+The full history of every version. The readme lists only the newest ones.
+
+= 0.9.13 =
+* Bookalia now works with one calendar and one business address all the way through, the way it is meant to.
+* Safer rights for helpers: connecting a calendar, choosing the AI provider, changing booking messages and who gets copies, a customer's email, payment settings, joining customers and how long customers are kept now need the matching right, not only the right to change settings.
+* A service hidden from the website gives no price to visitors.
+* Links and downloads also work on sites with plain permalinks.
+* A booking that costs nothing is saved as paid.
+* Phone reminders and test emails have a limit on tries.
+* Extras: "Least they can add" now works on the booking form. The first press adds that many.
+* A booking keeps the length it was made with, also when you change the service later.
+* A booking also keeps its price and extras when you only change its note or time, and it can still move after its service was switched off.
+* Bringing a cancelled booking back sends the confirmed email, not the new time email.
+* A booking that moves to a new time gets its reminder again.
+* The Day view shows bookings at the same time side by side.
+* Bringing in a Bookalia file also brings the services' own hours and days off, and new services can be booked straight away.
+* Lists and the calendar always show the days and filters you picked last, also on a slow connection.
+* The support file leaves out the answers customers gave on the booking form.
+* A guest on the booking form sees the name they typed, never a saved customer's name. The booking link page shows days off as Closed, without their name.
+* Online payments: pressing Pay again right after going back works, a payment service that does not answer no longer frees the time early, and a late payment never brings back a booking you cancelled.
+* Categories: "Show on the booking page" now really hides the category's services from the website. If you turned it off for a category before, check it is what you want.
+* Payments refunded in part: the dashboard and the Payments page count what you kept as income, and only the part that went back as a refund. One payment is never counted twice.
+* Calendar links: repeating events like "the last weekday of the month" block the right days.
+* The booking link page shows days off that repeat every year. New customer numbers leave out deleted customers. Bringing in the same file twice no longer adds customers without an email again.
+* Card payments in Ugandan shillings, and PayPal in Hungarian forints and Taiwan dollars, use the right amounts.
+* My account: the Payments tab shows only money that was really paid, and says when it was refunded. When a list can not load, there is a Try again button.
+* Setup wizard: trying again after a problem no longer adds the same service twice.
+* A new time zone or address in Business details is now also used for booking times, emails and the booking link page.
+* Customer accounts: when someone confirms their email for the first time with a code, an old password that was set before that stops working.
+* A guest who only types an email can no longer turn on offers and news for a customer who is already saved.
+* Emails leave out a button that has nowhere to go, like "Leave a review" without a review link. Email codes never go to a copy address.
+* When you confirm a booking that still waits for the email check, the customer gets the confirmed email.
+* The dashboard shows the right day in New Zealand and other places far ahead of UTC.
+* The calendar opens a cancelled booking when you tap it.
+* Invoices opened by a helper who may only look at bookings leave out the private booking link.
+* Online payments: opening the payment page of a normal booking and leaving it no longer frees its time or cancels it. Giving back a second payment by mistake leaves the booking paid. A payment that comes in after the time went to someone else never makes a double booking, PayPal takes no money for it, and you get an email. A booking that was never paid also leaves your Google Calendar.
+* Google Calendar: a change made in Bookalia that Google does not have yet is sent again, and is never undone by the older event in Google. One booking that waits no longer holds up the others.
+* A guest who has not confirmed their email can not move the booking first.
+* The WordPress tools to export and erase personal data cover every customer with that email. New bookings save faster on sites with many planned reminders.
+* Booking statuses, the review link, app reminders, debug logs and going back from a business type now also need the right to change bookings.
+* Features page: Stripe, PayPal and Google Calendar show if they are connected, in place of a switch that did nothing.
+* Automatic clean up also covers old customers who only left a phone number.
+* Setup opened again later shows your own hours and payment choice, and only saves what you change. Hours: an open day off or special day form is saved too.
+* A price typed by hand shows as its own line on the booking.
+* Clear messages with Try again when a list, a customer or the categories can not load.
+* Deleting Bookalia together with its data also removes its marks from the pages it made.
+
+= 0.9.12 =
+* Booking popup: parts of the booking form that add-ons load now come along in the popup too, so a place or other choice a Book button brings is kept and free times show.
+
+= 0.9.11 =
+* Safer sign in: a new account, and signing in after a booking, now need a 6 digit code sent to your email. Bookings under an email only open in an account that confirmed that email. Someone who already had a website login confirms their email once with a code in My account.
+* Accounts made from a booking: the email has a link to set a password, and the WordPress account is only made when that link is opened. Booking links in emails stop working 60 days after the visit, and payment pages get a one time return key instead of the booking link.
+* You and other WordPress admins sign in on the WordPress login page, not the customer login form.
+* Settings, Website look: the free-form CSS box is gone. Colours, fonts and corners are still there. Add your own CSS in your theme (Appearance, Customize, Additional CSS).
+* AI assistant: new WordPress AI choice (WordPress 7.0 or later). It uses the AI provider you set up in WordPress under Settings, Connectors, so no key is saved in Bookalia.
+* Translations now come from translate.wordpress.org.
+* Bookalia keeps its own secret key. Keys saved with an older version, like Stripe or PayPal keys, may not open after the update. If one stops working, add it again in Settings (for payment keys: Settings, Payments).
+* Private files (imports and logs) moved to uploads/bookalia/private.
+* The Bookalia menu sits lower in the admin menu.
+* Needs WordPress 6.9 or later. Background tasks use Action Scheduler 4.2.0.
+
+= 0.9.10 =
+* Booking rules: Mark visits completed automatically. Confirmed, arrived and in progress visits turn Completed a set time after they end (right away up to 24 hours, default 1 hour), through the normal status change, so the usual emails go out. Off by default. Optional: only when paid in full. Only visits that ended in the last 7 days; pending, waiting for email, cancelled, no-show and custom statuses are never changed. The history says "Marked completed automatically".
+
+= 0.9.7 =
+* Emails: new {payment_amount} placeholder, the amount of the latest payment. The team's Payment received email now shows this payment, what is paid so far and what is left, not only the total paid.
+
+= 0.9.6 =
+* Look: the Bookalia look uses your accent colour.
+
+= 0.9.5 =
+* Booking form: the consent and news tick boxes stay in line with the form, and long questions keep their line spacing in themes that squeeze labels.
+* AI assistant: knows the new guides (the sticky header space, extras past closing).
+
+= 0.9.4 =
+* Booking rules: "Extras and clean up can run past closing". Only the service itself must fit in the working hours and stay out of breaks; extras and clean up time may run past the end or into a break, and still block your time. Off by default.
+
+= 0.9.3 =
+* Booking form: the steps no longer get big empty space from the theme around them.
+* Sticky header space, Auto: a header that sticks under the WordPress bar is found too.
+* Booking popup: sticky parts stick inside the popup, not below the page's header.
+
+= 0.9.2 =
+* Sticky parts (the booking summary, the account menu) start below your site's sticky header. Settings, Look: "Space for your site's sticky header", Auto or a height. The WordPress bar is added when you are signed in.
+* Questions: up to 100 questions. A long question no longer fails to save, and a question that could not be saved says so.
+* Times: with no time zone set in Bookalia, the WordPress site's time zone is used (not UTC).
+
+= 0.9.1 =
+* Small fixes.
+
+= 0.9.0 =
+* Quiet spam trap: the booking form, sign up, email code and lost password forms now stop spam robots with a hidden box and a speed check. Nothing for your customers to do, and no outside service.
+* Changes show on the website at once: saving in Bookalia clears your site's cache tools, a booking page kept by a cache loads the newest texts, words and look, and Clear cache sits under Bookalia in the top bar. Speed tools are asked not to delay the booking form scripts, with a Site Health check.
+* Guests confirm their email (optional, in Booking rules): a guest's booking waits as Waiting for email and holds the time while they type the 6 digit code or tap the link. It is let go and they are told when the time runs out. Signed in customers and bookings you make skip it.
+* Possible duplicates in Customers: find people with the same email, the same mobile or a very similar name, and merge them into one. Pick what stays, keep every booking and payment, undo for 30 days, or merge all exact email matches at once. Import offers to merge too.
+* Emails: the small Bookalia line at the bottom is now off for everyone. Turn it on in Settings, Emails if you like.
+* Link in bio booking page: pick which services show (with category tabs when there are many), a header photo, TikTok, Facebook, YouTube and WhatsApp buttons, an open now badge under your name, your site colours or the Bookalia look, and a Scan to book poster in A4 or A5 as PDF or PNG. The page address cannot take one of your Bookalia website pages.
+* Booking form widget and [bookalia_form]: show only some categories and services (several of each), skip steps that can fill themselves (a step stays when it still needs an answer), and pick a start. With one choice left it is picked by itself. The same settings work in the block editor and the other page builders.
+* AI assistant: Grok by xAI is a new AI provider choice, with your own key.
+* Connect Google Calendar the easy way, with one click and no Google Cloud keys. Your own keys still work.
+* Stripe card form on your site: customers type their card, or use Apple Pay or Google Pay, without leaving your site. 3D Secure checks open in place. Pick "Stripe payment page" in Settings, Payments, Stripe to keep the old way.
+* Customer portal on phones: calmer text sizes and spacing, a lighter Coming up card (one row of QR code, Calendar, Directions and Invoice, then Move and Cancel), a frosted bottom menu, the address in parts (street, suburb, town or city, state, postcode, country), and Pay online for money still owed with what was already paid. New settings: Pay online from their account, Pay the rest at the shop.
+* Elementor: list widgets can show a search box (Show search switch, off by default). It filters the cards on the page as people type and says when nothing matches. Inside a page builder, Bookalia widgets now fill their column. Fixed: a service's price range can be cleared through the API by sending 0 cents.
+* New German, Italian, Japanese, Korean, Portuguese (Brazil) and Russian translations. Bookalia follows the WordPress site language.
+* Google Calendar advanced settings: pick the calendars that block time, event title and text with details like {service_name} and {customer_full_name}, the event place and colour, which statuses make events (confirmed, waiting, and cancelled kept or deleted), the customer as a guest, Google reminders, all day and Free events, free time before and after Google events, how far back and ahead to sync, and what happens when an event is moved or deleted in Google (change the booking, ask first or do nothing). Last sync time, Sync now, clear error messages with how to fix them, and Disconnect can remove the events Bookalia made.
+* Other calendars that block time: paste iCal or ICS links (iPhone and iCloud, Outlook, booking and rental sites). Bookalia reads them every 15 minutes and their events block free times, so nobody books the same time twice. Repeating events, skipped dates, time zones and all day events are understood.
+* WordPress Multisite: network activate Bookalia and every site gets its own bookings, settings and data. New sites are set up for you, and a deleted site's Bookalia data is removed with it.
+* More currencies: Bangladeshi taka, Sri Lankan and Nepalese rupee, Vietnamese dong, Egyptian pound, Moroccan dirham, Turkish lira, Ukrainian hryvnia, Israeli shekel, Czech koruna, Hungarian forint, Romanian leu, Ghanaian cedi, Tanzanian and Ugandan shilling, Rwandan franc, Zambian kwacha, Ethiopian birr, Mauritian rupee, West and Central African CFA franc, Argentine, Chilean and Colombian peso, Peruvian sol, Kazakhstani tenge and Georgian lari.
+* Elementor: the Bookalia group is first in the widget panel. Every Bookalia widget has Show or hide switches for each part, a heading, layout (grid, list or carousel, columns per device, page numbers or Load more), conditions (which categories and services, price range and order) and full styling for each part (fonts, colours, background, border, corners, shadow, padding and margin). The Book now button picks the service and day from lists, can skip steps and opens in a popup.
+* Booking link page: a new layout with big buttons for everything people can book, popular services, a live open or closed badge on your opening hours, and Find us with Directions, Call and Copy address. The booking form opens in a popup. Choose the order of the buttons in Settings, General, Booking link.
+* Booking popup: website parts can open their steps in the same popup as the booking form. It fills the screen on phones, and a booking page left open for a long time keeps working after you sign in.
+* Customer app: after booking, an "Install the app" card (install button on Android and computers, Add to Home Screen steps on iPhone) and "Turn on reminders". Customers who turn them on get reminders, confirmations, moves and cancellations as app notifications next to the emails. Switch: Notifications, Send reminders by app notification.
+* GeoNames (optional, off until you turn it on): city and postcode suggestions in address fields on the booking form, the customer's account and the admin, and a Detect time zone button for your location. Uses your own free GeoNames username. Customers can also add their address in their account.
+* Push notifications: turn on alerts on your phone or computer (also when the app is closed or the phone is locked) for new bookings, bookings to confirm, moved and cancelled bookings, no-shows, check ins, payments and website messages. Choose the alerts per device, set quiet hours, send a test and remove old devices.
+* Help and support (Settings): download a support file for Bookalia support (no passwords or keys in it, made on your site), and apply a signed fix file with a preview first and Undo.
+* Booking link: a clean booking page with only your logo, name, opening hours and the booking form, for your Instagram bio or Google Business profile. Copy the link or download its QR code in Settings, General, Booking link.
+* Subcategories: put categories inside a main category. The booking form and the services grid show main chips, then subcategory chips.
+* Every customer who books as a guest gets a website account and one "Your account is ready" email to set a password. You can turn this off in Settings, Customers, Customer login.
+* Form fields: drag questions into the order you want. The New booking drawer asks the same questions, and the bookings download has an Answers column.
+* Booking form options: the order of the steps, a list of steps on the left or at the top, booked times shown greyed, places left, end times, how services are listed, and a page to open after booking.
+* Reschedule page: a month calendar, and a clear screen after the move.
+* Stripe webhook (optional): payments count even when a customer closes the page, and refunds made in Stripe show on the booking. Add the address from Settings, Payments to your Stripe dashboard.
+* Your words everywhere: the words you set in Settings, General, Words (like client or appointment) now show on every admin screen and in every part of the booking form and account.
+* Release check: every item of the free plan checked again, safer database reads, and a fuller list of bundled libraries.
+
+= 0.8.0 =
+* Check in: scan a booking QR code with the phone camera, or type the booking code, to mark the customer as Arrived. Undo, and a list of today's check ins.
+* Invoice PDF from booking details (View and Download) and from Payments. Arabic and Urdu letters join and read right to left on the PDF.
+* "Next free time" on the booking form and in New booking jumps to the soonest free time, even months ahead.
+* Booking popup: Book buttons, the services grid and any link to #bookalia open the full booking form over the page. Pick popup or page in Customize.
+* A floating Book button (off by default), with position, text, icon, pages and a bottom bar on phones.
+* [bookalia_button] takes service, category, mode, style, size, align and full_width.
+* AI assistant: pick Claude, Gemini, ChatGPT or Doubao, with your own key and a model choice for each.
+* Search in the top bar finds customers, bookings, services and settings.
+* A notifications bell for new bookings, changes and payments, and a badge for bookings to confirm.
+* Dashboard: who missed a visit before, rebooking rate, change against last week, and an AI assistant widget.
+* Booking form and portal page: a phone preview, and switches for prices, extras, rescheduling, cancelling and invoices.
+* Booking form: returning customers sign in with a code from their email, and anyone can say yes to news.
+* Customer account: change policy, directions, book again, birthday, reminder emails on or off, and a reason when cancelling.
+* Ready-made "Time to book again" email, and the welcome email when you add a customer.
+* Date questions in Form fields.
+* Elementor widgets have a Style tab.
+* Blocks for every website part in a Bookalia group, with patterns (book section, services with a button, account page) and a live preview.
+* WPBakery elements and Divi modules for the same parts. Help for Visual Composer and Brizy on the Pages screen.
+* Privacy: an optional "I agree to the privacy policy" box on the booking form with a record of what each customer agreed to, an optional clean up that deletes the details of customers who stopped booking, a fuller export in Tools, Export Personal Data, and a longer suggested text for your privacy policy page.
+
+= 0.7.0 =
+* Google Calendar two-way sync with your own Google account: bookings go to your calendar, and busy times in it block free times.
+* Phone app: add the Bookalia dashboard to your home screen on Android and iPhone, with an offline page.
+
+= 0.6.0 =
+* Pick your language in the first setup step. The next steps show in that language.
+* Arabic, Chinese (Simplified), French and Spanish translations.
+* Right-to-left layouts checked on every screen. Dates follow the site language.
+* Works with WPML and Polylang: service names, extras, questions and emails can be translated, and customers get emails in the language they booked in.
+* Many more emails: declined, payment received with the invoice PDF, thank you with a review link, birthday, and your own scheduled messages.
+* Designed emails with your logo, name and colours, a visual editor with a code view, more HTML allowed, and a preview.
+* Sender name and address, and sending through SMTP.
+* Fix: moving or cancelling a booking now removes its old reminders.
+
+= 0.5.0 =
+* New booking form with search, a live ticket and smooth steps.
+* New customer portal built around the next visit.
+* Full booking slip, a QR code for every booking, and PDF invoices.
+* Settings to hide the Service step and choose the heading font.
+* Dashboard with real numbers.
+* First-run setup screen.
+* Book button, services grid and account link shortcodes.
+* Basic Elementor widgets.
+* Read-only AI assistant with your own Claude API key.
+
+= 0.4.0 =
+* Services, categories and simple extras.
+* My hours: your working days, hours, breaks, holidays and special days.
+* One business location with opening hours.
+* Customers with CSV import and export.
+* Bookings list, calendar (day, week, month, drag to move), statuses and booking rules.
+* Booking form on the website ([bookalia_form]) with Booking confirmed, Reschedule and Cancel pages.
+* Email notifications and reminders, with a Notifications page to edit them.
+* Customer accounts and portal: sign in with an email code or password, move and cancel, download and delete my data.
+* Payments: pay at the shop, Stripe and PayPal.
+* Website pages made on install.
+* Plus Jakarta Sans is now inside the plugin, so no fonts load from other servers.
